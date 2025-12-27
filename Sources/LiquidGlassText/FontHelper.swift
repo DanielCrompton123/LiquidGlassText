@@ -38,7 +38,7 @@ struct FontHelper {
             ]
         ])
         
-        return UXFont(descriptor: descriptor, size: size) ?? UXFont.systemFont(ofSize: size)
+        return UXFont(descriptor: descriptor, size: size)
     }
     
     static func font(named name: String, size: CGFloat) -> UXFont {

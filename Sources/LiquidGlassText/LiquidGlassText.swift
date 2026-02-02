@@ -54,10 +54,16 @@ public struct LiquidGlassText: View {
     // MARK: - Body
     public var body: some View {
         let path = TextHelper.path(for: string)
-        
+
+        // Use font metrics for consistent height regardless of which glyphs are rendered.
+        // This ensures "Who" and "Poop?" have the same height even though only one has descenders.
+        let font = string.attribute(.font, at: 0, effectiveRange: nil) as? UXFont
+            ?? UXFont.systemFont(ofSize: UXFont.systemFontSize)
+        let fontHeight = font.ascender - font.descender  // descender is negative
+
         Color.clear
             .glassEffect(glass, in: path)
-            .frame(width: path.boundingRect.width, height: path.boundingRect.height)
+            .frame(width: path.boundingRect.width, height: fontHeight)
     }
     
 }
